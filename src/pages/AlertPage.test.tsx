@@ -34,7 +34,7 @@ test('explains the decision', async () => {
   const rows = screen.getByRole('region', { name: 'Event timeline' }).querySelectorAll('tbody tr')
   expect([...rows].map((row) => row.children[1]?.textContent)).toEqual([
     'Device added',
-    'Otp verified',
+    'OTP verified',
     'This transfer was sent for a decision',
   ])
   expect(rows[0]?.textContent).toContain('Yes')

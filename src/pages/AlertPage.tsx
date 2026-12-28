@@ -136,8 +136,14 @@ function Transfer({ alert }: { alert: AlertDetail }) {
         <dd>{transfer.checker_id ? <code>{transfer.checker_id}</code> : 'None'}</dd>
         <dt>Remarks</dt>
         <dd>
-          <q className="text">{transfer.remarks}</q>
-          <div className="muted">Written by whoever made the transfer. Do not trust it.</div>
+          {transfer.remarks ? (
+            <>
+              <q className="text">{transfer.remarks}</q>
+              <div className="muted">Written by whoever made the transfer. Do not trust it.</div>
+            </>
+          ) : (
+            'None'
+          )}
         </dd>
       </dl>
     </Card>
@@ -165,7 +171,7 @@ function Timeline({ alert }: { alert: AlertDetail }) {
     },
   ].sort((a, b) => Date.parse(a.at) - Date.parse(b.at))
   return (
-    <Card title="Event timeline" note="Events of this transfer, and events that made a rule fire.">
+    <Card title="Event timeline" note="Steps of this transfer, evidence for the rules, and other account activity in the 24 hours before it (at most 100 events).">
       <div className="scroll">
         <table>
           <thead>

@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react'
 import { api, ApiError, message, whenLoggedOut, type Me } from './api.ts'
+import AdminPage from './pages/AdminPage.tsx'
 import AlertList from './pages/AlertList.tsx'
 import AlertPage from './pages/AlertPage.tsx'
 import Login from './pages/Login.tsx'
+import MetricsPage from './pages/MetricsPage.tsx'
+import PasswordPage from './pages/PasswordPage.tsx'
 import { parseRoute, useHash } from './route.ts'
 import { ErrorNote } from './ui.tsx'
 
@@ -53,22 +56,30 @@ export default function App() {
     <>
       <header>
         <strong>Fraud detection</strong>
-        <nav aria-label="Main">{link('alerts', 'Alerts')}</nav>
+        <nav aria-label="Main">
+          {link('alerts', 'Alerts')}
+          {link('metrics', 'Metrics')}
+          {me.role === 'admin' && link('admin', 'Admin')}
+        </nav>
         <span className="muted">
           {me.username} ({me.role})
         </span>
+        <a href="#/password">Change password</a>
         <button type="button" onClick={logOut}>
           Log out
         </button>
       </header>
       <main>
         <ErrorNote>{error}</ErrorNote>
-        {page()}
+        {page(me)}
       </main>
     </>
   )
 
-  function page() {
+  function page(me: Me) {
+    if (route.page === 'metrics') return <MetricsPage />
+    if (route.page === 'password') return <PasswordPage />
+    if (route.page === 'admin' && me.role === 'admin') return <AdminPage me={me} />
     if (route.page !== 'alerts') return <h1>Page not found</h1>
     // A new key means a new page: nothing of one alert may stay visible on another.
     if (route.id) return <AlertPage key={route.id} id={route.id} />

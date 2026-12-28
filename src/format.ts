@@ -32,10 +32,13 @@ const RULES: Record<string, string> = {
   ML_UNUSUAL: 'Unusual for this account (ML)',
   CHECK_UNAVAILABLE: 'A check was unavailable',
 }
+/** "1 transfer", "2 transfers" */
+export const plural = (value: number, noun: string) => `${count(value)} ${noun}${value === 1 ? '' : 's'}`
+
 export const ruleName = (rule: string) => RULES[rule] ?? words(rule)
 
 /** STEP_UP becomes "Step up". */
 export function words(code: string) {
   const text = code.replaceAll('_', ' ').toLowerCase()
-  return text.charAt(0).toUpperCase() + text.slice(1)
+  return (text.charAt(0).toUpperCase() + text.slice(1)).replace(/\botp\b/i, 'OTP')
 }
