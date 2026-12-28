@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api, ApiError, message, whenLoggedOut, type Me } from './api.ts'
 import AlertList from './pages/AlertList.tsx'
+import AlertPage from './pages/AlertPage.tsx'
 import Login from './pages/Login.tsx'
 import { parseRoute, useHash } from './route.ts'
 import { ErrorNote } from './ui.tsx'
@@ -69,6 +70,8 @@ export default function App() {
 
   function page() {
     if (route.page !== 'alerts') return <h1>Page not found</h1>
+    // A new key means a new page: nothing of one alert may stay visible on another.
+    if (route.id) return <AlertPage key={route.id} id={route.id} />
     return <AlertList query={route.query} />
   }
 }

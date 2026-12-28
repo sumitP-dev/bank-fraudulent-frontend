@@ -73,3 +73,12 @@ tbody tr:last-child td { border-bottom: 0; }
 .badge-high .badge-icon, .badge-blocked .badge-icon { color: var(--critical); }
 .badge-medium .badge-icon { color: var(--warning); }
 .badge-released .badge-icon { color: var(--good); }
+.plain { list-style: none; margin: 0.5rem 0; padding: 0; display: grid; gap: 0.5rem; }
+.text { white-space: pre-wrap; overflow-wrap: anywhere; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1.5rem; margin: 0.75rem 0 0; }
+dt { color: var(--muted); }
+dd { margin: 0; min-width: 0; }
+h1 .badge { font-size: 0.95rem; font-weight: 400; margin-left: 0.75rem; }
+.buttons { display: flex; gap: 0.75rem; }
+.confirm { border: 1px solid var(--critical); border-radius: 6px; padding: 0.75rem 1rem; margin-top: 0.75rem; }
+.confirm p { margin-top: 0; }
